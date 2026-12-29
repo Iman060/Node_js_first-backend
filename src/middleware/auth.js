@@ -1,6 +1,7 @@
+const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
 
-const JWT_SECRET = "very_secret_key_for_course_project";
+const JWT_SECRET = process.env.JWT_SECRET || crypto.randomBytes(32).toString("hex");
 
 function generateToken(username) {
   return jwt.sign({ username }, JWT_SECRET, { expiresIn: "1h" });
